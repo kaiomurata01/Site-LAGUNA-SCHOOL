@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página do Professor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos globais */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300..800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fa;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding: 20px;
+            background: #4ebbee;
+            transition: all 0.3s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .sidebar-nav {
+            margin-top: 20px;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .items-menu {
+            margin-bottom: 15px;
+        }
+
+        .items-menu a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .items-menu a:hover {
+            background: white;
+            color: #4ebbee;
+        }
+
+        .items-menu .icons {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            flex-grow: 1;
+            overflow-y: auto;
+            background-color: #fff;
+        }
+
+        /* Título de turma */
+        .class-title {
+            text-align: center;
+            color: #4ebbee; /* Verde água */
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Conteúdo principal */
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos das atividades */
+        .atividade-item {
+            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .atividade-item h5 {
+            color: #4ebbee;
+        }
+
+        .atividade-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .atividade-item li {
+            margin: 5px 0;
+        }
+
+        /* Calendário */
+        .calendar-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+        }
+        /* Estilo adicional para a classe 'show' para exibir o submenu */
+    .show {
+        display: block !important;
+    }
+ /* Profile Card no Menu */
+ .profile-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: #4ebbee;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.profile-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ccc;
+    display: inline-block;
+}
+
+.profile-card p {
+    font-size: 1rem;
+    margin: 5px 0;
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <header class="sidebar-header">
+            <img src="laguna-school-logo.jpg" alt="Logo Laguna School">
+            <button class="toggler" id="menu-toggle"><i class="bi bi-list"></i></button>
+        </header>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <img src="profile.jpg" alt="Perfil">
+            <p><strong>Professor João</strong></p>
+            <p>Bem-vindo(a) de volta, Professor!</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="items-menu">
+                    <a href="Menu professor.html"><i class="bi bi-house icons"></i> <span class="txt-link">Início</span></a>
+                </li>
+                <li class="items-menu" id="turmas-menu">
+                    <a href="javascript:void(0);"><i class="bi bi-columns-gap icons"></i> <span class="txt-link">Turmas</span></a>
+                    <ul class="submenu" id="submenu-turmas">
+                        <li><a href="Turmas 2 ano A.html">Turma 2º Ano A</a></li>
+                        <li><a href="Turmas 2 ano B.html">Turma 2º Ano B</a></li>
+                        <li><a href="Turmas 2 ano C.html">Turma 2º Ano C</a></li>
+                    </ul>
+                </li>
+                <li class="items-menu">
+                    <a href="Eventos professor.html"><i class="bi bi-megaphone icons"></i> <span class="txt-link">Eventos</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="#"><i class="bi bi-building icons"></i> <span class="txt-link">Agendar Espaços</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="#"><i class="bi bi-gear icons"></i> <span class="txt-link">Configurações</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="Biblioteca Virtual.html"><i class="bi bi-book-fill icons"></i> <span class="txt-link">Biblioteca Virtual</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="Login.html"><i class="bi bi-box-arrow-right icons"></i> <span class="txt-link">Logout</span></a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Conteúdo Principal -->
+        <div class="content-wrapper">
+            <h1 class="class-title">Turma 2 ano C</h1>
+            <p>Bem-vindo(a) ao painel da turma. Aqui você poderá visualizar e gerenciar as informações relacionadas à Turma 2 ano C.</p>
+
+            <!-- Seção de Atividades -->
+            <section id="atividades">
+                <h2>Adicionar Nova Atividade</h2>
+                <form id="form-atividade">
+                    <div class="mb-3">
+                        <label for="atividade-titulo" class="form-label">Título da Atividade</label>
+                        <input type="text" class="form-control" id="atividade-titulo" placeholder="Ex: Prova de Matemática">
+                    </div>
+                    <div class="mb-3">
+                        <label for="atividade-data" class="form-label">Data da Atividade</label>
+                        <input type="date" class="form-control" id="atividade-data">
+                    </div>
+                    <div class="mb-3">
+                        <label for="atividade-descricao" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="atividade-descricao" rows="3" placeholder="Descrição da atividade..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Adicionar Atividade</button>
+                </form>
+
+                <hr>
+
+                <h2>Atividades Passadas</h2>
+                <div id="lista-atividades-passadas">
+                    <!-- Atividades passadas serão listadas aqui -->
+                </div>
+            </section>
+
+            <!-- Calendário -->
+            <div class="calendar-section">
+                <h3>Calendário</h3>
+                <iframe src="https://calendar.google.com/calendar/embed?src=your_calendar_id&ctz=America%2FSao_Paulo" 
+                    frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Lista de alunos
+        const alunos = ["Vivi", "Namorada da Dani", "GRÃ", "Chichara"];
+
+        // Carregar as atividades salvas no localStorage
+        document.addEventListener("DOMContentLoaded", function() {
+            const atividades = JSON.parse(localStorage.getItem("atividades")) || [];
+            const listaAtividades = document.getElementById("lista-atividades-passadas");
+
+            atividades.forEach(atividade => {
+                const atividadeItem = document.createElement('div');
+                atividadeItem.classList.add('atividade-item');
+                atividadeItem.innerHTML = `
+                    <h5>${atividade.titulo}</h5>
+                    <p><strong>Descrição:</strong> ${atividade.descricao}</p>
+                    <p><strong>Data:</strong> ${atividade.data}</p>
+                    <div>
+                        <strong>Alunos que entregaram:</strong> 
+                        <span class="entregaram-count">${atividade.entregaram.length}</span> de 4
+                    </div>
+                    <ul>
+                        ${alunos.map(aluno => {
+                            return `
+                                <li>
+                                    <input type="checkbox" data-atividade="${atividade.titulo}" data-aluno="${aluno}" 
+                                        ${atividade.entregaram.includes(aluno) ? 'checked' : ''}>
+                                    ${aluno}
+                                </li>
+                            `;
+                        }).join('')}
+                    </ul>
+                `;
+                listaAtividades.appendChild(atividadeItem);
+            });
+        });
+
+        // Adicionar atividade ao localStorage
+        document.getElementById("form-atividade").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const titulo = document.getElementById("atividade-titulo").value;
+            const data = document.getElementById("atividade-data").value;
+            const descricao = document.getElementById("atividade-descricao").value;
+
+            if (!titulo || !data || !descricao) {
+                alert("Preencha todos os campos.");
+                return;
+            }
+
+            const atividades = JSON.parse(localStorage.getItem("atividades")) || [];
+            const novaAtividade = {
+                titulo,
+                data,
+                descricao,
+                entregaram: []
+            };
+
+            atividades.push(novaAtividade);
+            localStorage.setItem("atividades", JSON.stringify(atividades));
+
+            // Limpar o formulário e atualizar a lista de atividades
+            document.getElementById("form-atividade").reset();
+            location.reload();
+        });
+
+        // Marcar entrega de atividades
+        document.addEventListener("change", function(event) {
+            if (event.target.type === "checkbox") {
+                const atividadeTitulo = event.target.getAttribute('data-atividade');
+                const aluno = event.target.getAttribute('data-aluno');
+                const atividades = JSON.parse(localStorage.getItem("atividades"));
+
+                const atividade = atividades.find(a => a.titulo === atividadeTitulo);
+                const entregaram = atividade.entregaram;
+
+                if (event.target.checked) {
+                    if (!entregaram.includes(aluno)) {
+                        entregaram.push(aluno);
+                    }
+                } else {
+                    const index = entregaram.indexOf(aluno);
+                    if (index > -1) {
+                        entregaram.splice(index, 1);
+                    }
+                }
+
+                // Atualizar o localStorage
+                localStorage.setItem("atividades", JSON.stringify(atividades));
+
+                // Atualizar a quantidade de alunos que entregaram
+                const entregaramCount = atividade.entregaram.length;
+                const entregaramCountElement = event.target.closest('.atividade-item').querySelector('.entregaram-count');
+                entregaramCountElement.textContent = entregaramCount;
+            }
+        });
+        // Alterna a visibilidade do submenu ao clicar no item "Turmas"
+        document.getElementById('turmas-menu').addEventListener('click', function () {
+            var submenu = document.getElementById('submenu-turmas');
+            submenu.classList.toggle('show'); // Alterna a classe 'show' para exibir/ocultar o submenu
+        });
+    </script>
+</body>
+</html>
