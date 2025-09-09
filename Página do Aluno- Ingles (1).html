@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/Aluno/Downloads/Matem%C3%A1tica-aluo%20(1).html -->
+<html lang="pt-br"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página do Aluno</title>
+    <link rel="stylesheet" href="file:///C:/Users/Aluno/Downloads/Matem%C3%A1tica-aluo_files/bootstrap-icons.css">
+    <link href="file:///C:/Users/Aluno/Downloads/Matem%C3%A1tica-aluo_files/css2" rel="stylesheet">
+    <link href="file:///C:/Users/Aluno/Downloads/Matem%C3%A1tica-aluo_files/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos globais */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300..800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fa;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding: 20px;
+            background: #4ebbee;
+            transition: all 0.3s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .sidebar-nav {
+            margin-top: 20px;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .items-menu {
+            margin-bottom: 15px;
+        }
+
+        .items-menu a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .items-menu a:hover {
+            background: white;
+            color: #4ebbee;
+        }
+
+        .items-menu .icons {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            flex-grow: 1;
+            overflow-y: auto;
+            background-color: #fff;
+        }
+
+        /* Título de turma */
+        .class-title {
+            text-align: center;
+            color: #4ebbee; /* Verde água */
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Conteúdo principal */
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos das atividades */
+        .atividade-item {
+            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .atividade-item h5 {
+            color: #4ebbee;
+        }
+
+        .atividade-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .atividade-item li {
+            margin: 5px 0;
+        }
+
+        /* Calendário */
+        .calendar-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+        }
+        .profile-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: #4ebbee;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.profile-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ccc;
+    display: inline-block;
+}
+
+.profile-card p {
+    font-size: 1rem;
+    margin: 5px 0;
+}
+
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <header class="sidebar-header">
+            <img src="laguna-school-logo.jpg" alt="Logo Laguna School">
+            <button class="toggler" id="menu-toggle"><i class="bi bi-list"></i></button>
+        </header>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <img src="profile.jpg" alt="Perfil">
+            <p><strong>Bom dia, Aluno João</strong></p>
+        </div>
+        
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="items-menu">
+                    <a href="Página do Aluno.html"><i class="bi bi-house icons"></i> <span class="txt-link">Início</span></a>
+                </li>
+
+                <!-- Matérias com submenu -->
+                <li class="items-menu" id="materias-menu">
+                    <a href="javascript:void(0);"><i class="bi bi-book icons"></i> <span class="txt-link">Matérias</span></a>
+                    <ul class="submenu" id="submenu-materias">
+                        <li><a href="Página do Aluno- Ingles (1).html">Matemática</a></li>
+                        <li><a href="Página do Aluno- Ingles (1).html">Português</a></li>
+                        <li><a href="Página do Aluno- Ingles (1).html">História</a></li>
+                        <li><a href="Página do Aluno- Ingles (1).html">Geografia</a></li>
+                        <li><a href="Página do Aluno- Ingles (1).html">Biologia</a></li>
+                        <li><a href="Página do Aluno- Ingles (1).html">Inglês</a></li>
+                    </ul>
+                </li>
+
+                <li class="items-menu">
+                    <a href="file:///C:/Users/Aluno/Downloads/Aluno%20pagina%20principal.html#"><i class="bi bi-megaphone icons"></i> <span class="txt-link">Eventos</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="file:///C:/Users/Aluno/Downloads/Aluno%20pagina%20principal.html#"><i class="bi bi-gear icons"></i> <span class="txt-link">Configurações</span></a>
+                </li>
+                <li class="items-menu">
+                    <a href="file:///C:/Users/Aluno/Downloads/Aluno%20pagina%20principal.html#"><i class="bi bi-box-arrow-right icons"></i> <span class="txt-link">Logout</span></a>
+                </li>
+            </ul>
+    </aside>
+
+    <main class="main-content">
+        <!-- Conteúdo Principal -->
+        <div class="content-wrapper">
+            <h1 class="class-title">Atividades a Entregar</h1>
+
+            <!-- Seção de Atividades -->
+            <section id="atividades">
+                <h2>Entregar Atividade</h2>
+                <form id="form-atividade">
+                    <div class="mb-3">
+                        <label for="atividade-titulo" class="form-label">Título da Atividade</label>
+                        <input type="text" class="form-control" id="atividade-titulo" placeholder="Ex: Prova de Matemática">
+                    </div>
+                    <div class="mb-3">
+                        <label for="atividade-data" class="form-label">Data da Atividade</label>
+                        <input type="date" class="form-control" id="atividade-data">
+                    </div>
+                    <div class="mb-3">
+                        <label for="upload-arquivo" class="form-label">Carregar Arquivo</label>
+                        <input type="file" class="form-control" id="upload-arquivo">
+                    </div>
+                    <div class="mb-3">
+                        <label for="link-drive" class="form-label">Ou use o Google Drive</label>
+                        <input type="url" class="form-control" id="link-drive" placeholder="Link para o arquivo no Google Drive">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entregar Atividade</button>
+                </form>
+
+                <hr>
+
+                <h2>Atividades Passadas</h2>
+                <div id="lista-atividades-passadas">
+                    <!-- Atividades passadas serão listadas aqui -->
+                <div class="atividade-item">
+                    <h5>wqwq</h5>
+                    <p><strong>Data:</strong> undefined</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>Recuperação de fisicica</h5>
+                    <p><strong>Data:</strong> undefined</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>Passaros- peça dramaturga</h5>
+                    <p><strong>Data:</strong> undefined</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>assasa</h5>
+                    <p><strong>Data:</strong> undefined</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>Prova de Matematica</h5>
+                    <p><strong>Data:</strong> 2024-11-20</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>qqww</h5>
+                    <p><strong>Data:</strong> 2024-11-12</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>qew</h5>
+                    <p><strong>Data:</strong> 2024-11-22</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div><div class="atividade-item">
+                    <h5>qqww</h5>
+                    <p><strong>Data:</strong> 2024-11-13</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        Nenhum arquivo enviado
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        Nenhum link do Drive
+                    </div>
+                </div></div>
+            </section>
+
+            <!-- Calendário -->
+            <div class="calendar-section">
+                <h3>Calendário</h3>
+                <iframe src="./Página do Aluno- Ingles_files/embed.html" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script src="file:///C:/Users/Aluno/Downloads/Matem%C3%A1tica-aluo_files/bootstrap.bundle.min.js.download"></script>
+    <script>
+        // Lista de atividades e como o aluno entrega as atividades
+        document.addEventListener("DOMContentLoaded", function() {
+            const atividades = JSON.parse(localStorage.getItem("atividades")) || [];
+            const listaAtividades = document.getElementById("lista-atividades-passadas");
+
+            atividades.forEach(atividade => {
+                const atividadeItem = document.createElement('div');
+                atividadeItem.classList.add('atividade-item');
+                atividadeItem.innerHTML = `
+                    <h5>${atividade.titulo}</h5>
+                    <p><strong>Data:</strong> ${atividade.data}</p>
+                    <div>
+                        <strong>Arquivo Enviado:</strong> 
+                        ${atividade.arquivo ? `<a href="${atividade.arquivo}" target="_blank">Ver Arquivo</a>` : 'Nenhum arquivo enviado'}
+                    </div>
+                    <div>
+                        <strong>Link do Google Drive:</strong> 
+                        ${atividade.linkDrive ? `<a href="${atividade.linkDrive}" target="_blank">Ver no Drive</a>` : 'Nenhum link do Drive'}
+                    </div>
+                `;
+                listaAtividades.appendChild(atividadeItem);
+            });
+        });
+
+        // Enviar atividade
+        document.getElementById("form-atividade").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const titulo = document.getElementById("atividade-titulo").value;
+            const data = document.getElementById("atividade-data").value;
+            const arquivo = document.getElementById("upload-arquivo").files[0];
+            const linkDrive = document.getElementById("link-drive").value;
+
+            if (!titulo || !data || (!arquivo && !linkDrive)) {
+                alert("Preencha todos os campos.");
+                return;
+            }
+
+            // Criação de nova atividade
+            const novaAtividade = {
+                titulo,
+                data,
+                arquivo: arquivo ? URL.createObjectURL(arquivo) : null,
+                linkDrive: linkDrive || null
+            };
+
+            // Armazenar atividade
+            const atividades = JSON.parse(localStorage.getItem("atividades")) || [];
+            atividades.push(novaAtividade);
+            localStorage.setItem("atividades", JSON.stringify(atividades));
+
+            // Limpar formulário
+            document.getElementById("form-atividade").reset();
+            location.reload();
+        });
+    </script>
+
+
+</body></html>
